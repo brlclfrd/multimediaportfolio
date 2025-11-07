@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Byrell Bravo | Digital Media Portfolio</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Georgia', serif;
+      background: #f8f9fa;
+      color: #2c3e50;
+      min-height: 100%;
+    }
+
+    *, *::before, *::after {
+      box-sizing: inherit;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: #ffffff;
+      padding: 60px 20px;
+      text-align: center;
+      border-bottom: 3px solid #3498db;
+      margin-bottom: 40px;
+    }
+
+    h1 {
+      margin: 0 0 10px 0;
+      font-size: 48px;
+      color: #2c3e50;
+      font-weight: 700;
+    }
+
+    .tagline {
+      font-size: 20px;
+      color: #7f8c8d;
+      font-style: italic;
+      margin: 0;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    .artwork-card {
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .artwork-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+    }
+
+    .artwork-image {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .artwork-info {
+      padding: 20px;
+    }
+
+    .artwork-title {
+      font-size: 22px;
+      font-weight: 600;
+      margin: 0 0 8px 0;
+      color: #2c3e50;
+    }
+
+    .artwork-description {
+      font-size: 14px;
+      color: #7f8c8d;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .video-section {
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 8px;
+      margin-bottom: 40px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .section-heading {
+      font-size: 32px;
+      margin: 0 0 10px 0;
+      color: #2c3e50;
+      text-align: center;
+    }
+
+    .section-description {
+      font-size: 16px;
+      color: #7f8c8d;
+      text-align: center;
+      margin: 0 0 30px 0;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .video-card {
+      background: #f8f9fa;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 400px;
+    }
+
+    .video-gif {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    video.video-gif {
+      background: #000;
+    }
+
+    .video-info {
+      padding: 15px;
+      text-align: center;
+    }
+
+    .video-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0;
+      color: #2c3e50;
+    }
+
+    .about-section, .contact-section {
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 8px;
+      margin-bottom: 40px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      font-size: 32px;
+      margin: 0 0 20px 0;
+      color: #2c3e50;
+    }
+
+    .about-text {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #555;
+      margin: 0;
+    }
+
+    .contact-info {
+      font-size: 18px;
+      color: #3498db;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    .contact-info:hover {
+      text-decoration: underline;
+    }
+
+    .cv-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #3498db;
+      color: #ffffff;
+      padding: 15px 30px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 20px;
+      transition: background 0.3s ease, transform 0.2s ease;
+      box-shadow: 0 4px 6px rgba(52, 152, 219, 0.3);
+    }
+
+    .cv-button:hover {
+      background: #2980b9;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 10px rgba(52, 152, 219, 0.4);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: #7f8c8d;
+      font-size: 14px;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      max-width: 90%;
+      max-height: 90%;
+      position: relative;
+    }
+
+    .modal-image {
+      max-width: 100%;
+      max-height: 90%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 36px;
+      cursor: pointer;
+      padding: 0;
+      width: 40px;
+      height: 40px;
+      line-height: 1;
+    }
+
+    .close-modal:hover {
+      color: #3498db;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 36px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-section, .contact-section, .video-section {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <header>
+   <h1 id="portfolio-title">Byrell Bravo | Digital Media Portfolio</h1>
+   <p class="tagline" id="tagline">graphic designer &amp; video editor</p>
+  </header>
+  <div class="container">
+   <div class="gallery" id="gallery"></div>
+   <section class="video-section">
+    <h2 class="section-heading" id="video-heading">Video Editing Portfolio</h2>
+    <p class="section-description" id="video-description">Short promotional videos showcasing product marketing and creative editing</p>
+    <div class="video-grid" id="video-grid"></div>
+   </section>
+   <section class="video-section">
+    <h2 class="section-heading" id="youtube-heading">YouTube Shorts</h2>
+    <p class="section-description" id="youtube-description">Watch the full videos on YouTube</p>
+    <div class="video-grid" id="youtube-grid"></div>
+   </section>
+   <div class="about-section">
+    <h2 id="about-heading">About My Work</h2>
+    <p class="about-text" id="about-text">I'm a passionate visual artist exploring the intersection of traditional and digital media. My work focuses on capturing emotion through color, texture, and composition. Each piece tells a story and invites viewers to find their own meaning within the art.</p>
+   </div>
+   <div class="about-section">
+    <h2 id="cv-heading">Professional Background</h2>
+    <p class="about-text" id="cv-summary">With extensive experience in graphic design and video editing, I specialize in creating compelling visual content for brands and businesses. My expertise includes product photography, apparel design, social media content creation, and promotional video production. I'm passionate about bringing creative visions to life through innovative design solutions.</p><a href="https://docs.google.com/document/d/1aVdkL4ogCwXAkIuIhecdep-Yc7RNSuNA/edit#heading=h.9ayrg3mndc8n" target="_blank" rel="noopener noreferrer" class="cv-button" id="cv-link"> <span>Download My CV</span>
+     <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path> <polyline points="7 10 12 15 17 10"></polyline> <line x1="12" y1="15" x2="12" y2="3"></line>
+     </svg></a>
+   </div>
+   <div class="contact-section">
+    <h2 id="contact-heading">Get In Touch</h2><a href="mailto:rell.ford@0128@gamil.com" class="contact-info" id="contact-email">rell.ford@0128@gamil.com</a> <br><span class="contact-info" id="contact-phone">09776001235</span>
+   </div>
+  </div>
+  <footer>
+   <p>© 2024 Byrell Bravo. All rights reserved.</p>
+  </footer>
+  <div class="modal" id="modal" onclick="closeModal()">
+   <div class="modal-content" onclick="event.stopPropagation()"><button class="close-modal" onclick="closeModal()">×</button> <img class="modal-image" id="modal-image" src="" alt="Artwork">
+   </div>
+  </div>
+  <script>
+    const artworks = [
+      { url: "https://i.imgur.com/VaTXeJB.jpeg", title: "T-Shirt Draft", description: "Initial design concept for apparel" },
+      { url: "https://i.imgur.com/JJZvKLQ.jpeg", title: "Butterfly Vector", description: "Stencil design for printing" },
+      { url: "https://i.imgur.com/bN6I41Q.jpeg", title: "T-Shirt Packaging Label", description: "Product packaging design" },
+      { url: "https://i.imgur.com/vOm9ixe.jpeg", title: "E-Commerce Product Image", description: "Professional product photography" },
+      { url: "https://i.imgur.com/ezlmAiU.jpeg", title: "E-Commerce Product Image", description: "Professional product photography" },
+      { url: "https://i.imgur.com/e3OUg9k.jpeg", title: "E-Commerce Product Image", description: "Professional product photography" },
+      { url: "https://i.imgur.com/5ER1SZ6.jpeg", title: "E-Commerce Product Image", description: "Professional product photography" },
+      { url: "https://i.imgur.com/efjkbbL.jpeg", title: "E-Commerce Product Image", description: "Professional product photography" },
+      { url: "https://i.imgur.com/GHmo4Sz.jpeg", title: "E-Commerce Product Image", description: "Professional product photography" },
+      { url: "https://i.imgur.com/1GR74oH.jpeg", title: "Shirt Back Design Concept", description: "Apparel design mockup" },
+      { url: "https://i.imgur.com/FeOnpc3.jpeg", title: "Shirt Back Design Concept", description: "Apparel design mockup" },
+      { url: "https://i.imgur.com/DTeX8ou.jpeg", title: "Shirt Back Design Concept", description: "Apparel design mockup" },
+      { url: "https://i.imgur.com/ZEYQvn0.jpeg", title: "Shirt Back Design Concept", description: "Apparel design mockup" },
+      { url: "https://i.imgur.com/ccL6UBv.jpeg", title: "Sample Design", description: "Creative design work" },
+      { url: "https://i.imgur.com/RRp2DNx.jpeg", title: "Shirt Back Design Concept", description: "Apparel design mockup" },
+      { url: "https://i.imgur.com/Ih720fx.png", title: "Shirt Back Design Concept", description: "Apparel design mockup" },
+      { url: "https://i.imgur.com/3v3flHO.jpeg", title: "Business Card Front", description: "Professional branding design" },
+      { url: "https://i.imgur.com/xFcME57.jpeg", title: "Business Card Back", description: "Contact information layout" },
+      { url: "https://i.imgur.com/9LvzwNe.jpeg", title: "Social Media Post", description: "Digital marketing content" },
+      { url: "https://i.imgur.com/Rlksr81.jpeg", title: "E-Commerce Display Photo", description: "Product showcase image" },
+      { url: "https://i.imgur.com/geyHV8x.jpeg", title: "E-Commerce Page Preview", description: "Online store layout design" },
+      { url: "https://i.imgur.com/LLD4O5q.png", title: "Minimalist Metallic Logo", description: "Brand identity design" },
+      { url: "https://i.imgur.com/dQKTqEQ.png", title: "Product Image Frame", description: "Display template design" },
+      { url: "https://i.imgur.com/JZp3KwI.jpeg", title: "E-Commerce Image Display Showcase", description: "Product presentation layout" },
+      { url: "https://i.imgur.com/UQhQ5FA.jpeg", title: "Product Marketing Image", description: "Promotional visual content" },
+      { url: "https://i.imgur.com/O0pOpNr.jpeg", title: "Poster", description: "Print design artwork" }
+    ];
+
+    const videos = [
+      { url: "https://i.imgur.com/NhT5wnJ.gifv", title: "Product Promo 1" },
+      { url: "https://i.imgur.com/mdiIkXP.gifv", title: "Product Promo 2" },
+      { url: "https://i.imgur.com/tR8w2Ii.gifv", title: "Product Promo 3" },
+      { url: "https://i.imgur.com/sD2M57q.gifv", title: "Product Promo 4" },
+      { url: "https://i.imgur.com/8S15RFg.gifv", title: "Product Promo 5" },
+      { url: "https://i.imgur.com/8peWpzj.gifv", title: "Product Promo 6" },
+      { url: "https://i.imgur.com/yxAuvPn.gifv", title: "Product Promo 7" },
+      { url: "https://i.imgur.com/CfoB5sF.gifv", title: "Product Promo 8" },
+      { url: "https://i.imgur.com/KQDMxJv.gifv", title: "Product Promo 9" },
+      { url: "https://i.imgur.com/U3qiCyd.gifv", title: "Product Promo 10" },
+      { url: "https://i.imgur.com/KKPz5EL.gifv", title: "Product Promo 11" },
+      { url: "https://i.imgur.com/2tKUGh9.gifv", title: "Product Promo 12" },
+      { url: "https://i.imgur.com/nUs4oMW.gifv", title: "Product Promo 13" },
+      { url: "https://i.imgur.com/GKX4a61.gifv", title: "Product Promo 14" }
+    ];
+
+    const youtubeVideos = [
+      { id: "DThaNG32nkU", title: "Product Promo 1" },
+      { id: "r3VcLH7zOOI", title: "Product Promo 2" },
+      { id: "4rHgiewH6gA", title: "Product Promo 3" },
+      { id: "wHL0kYR7cS4", title: "Product Promo 4" },
+      { id: "XiBdqES-6a0", title: "Product Promo 5" },
+      { id: "c26hhpuma_I", title: "Product Promo 6" },
+      { id: "6Ai2srpdpB0", title: "Product Promo 7" },
+      { id: "5oFNp_k0UZQ", title: "Product Promo 8" },
+      { id: "Y-FZiirnhrM", title: "Product Promo 9" },
+      { id: "WDCTKM2Y4g0", title: "Product Promo 10" }
+    ];
+
+    const defaultConfig = {
+      portfolio_title: "Byrell Bravo | Digital Media Portfolio",
+      tagline: "graphic designer & video editor",
+      video_heading: "Video Editing Portfolio",
+      video_description: "Short promotional videos showcasing product marketing and creative editing",
+      youtube_heading: "YouTube Shorts",
+      youtube_description: "Watch the full videos on YouTube",
+      about_heading: "About My Work",
+      about_text: "I'm a passionate visual artist exploring the intersection of traditional and digital media. My work focuses on capturing emotion through color, texture, and composition. Each piece tells a story and invites viewers to find their own meaning within the art.",
+      cv_heading: "Professional Background",
+      cv_summary: "With extensive experience in graphic design and video editing, I specialize in creating compelling visual content for brands and businesses. My expertise includes product photography, apparel design, social media content creation, and promotional video production. I'm passionate about bringing creative visions to life through innovative design solutions.",
+      cv_link_url: "https://docs.google.com/document/d/1aVdkL4ogCwXAkIuIhecdep-Yc7RNSuNA/edit#heading=h.9ayrg3mndc8n",
+      contact_heading: "Get In Touch",
+      contact_email: "rell.ford0128@gmail.com",
+      contact_phone: "09776001235",
+      background_color: "#f8f9fa",
+      card_color: "#ffffff",
+      text_color: "#2c3e50",
+      accent_color: "#3498db",
+      secondary_text_color: "#7f8c8d",
+      font_family: "Georgia",
+      font_size: 16
+    };
+
+    function renderGallery() {
+      const gallery = document.getElementById('gallery');
+      gallery.innerHTML = '';
+      
+      artworks.forEach((artwork, index) => {
+        const card = document.createElement('div');
+        card.className = 'artwork-card';
+        card.onclick = () => openModal(index);
+        
+        card.innerHTML = `
+          <img src="${artwork.url}" alt="${artwork.title}" class="artwork-image" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+          <div class="artwork-info">
+            <h3 class="artwork-title">${artwork.title}</h3>
+            <p class="artwork-description">${artwork.description}</p>
+          </div>
+        `;
+        
+        gallery.appendChild(card);
+      });
+    }
+
+    function renderVideos() {
+      const videoGrid = document.getElementById('video-grid');
+      videoGrid.innerHTML = '';
+      
+      videos.forEach((video) => {
+        const card = document.createElement('div');
+        card.className = 'video-card';
+        
+        const videoUrl = video.url.replace('.gifv', '.mp4');
+        
+        card.innerHTML = `
+          <div class="video-wrapper">
+            <video class="video-gif" autoplay loop muted playsinline>
+              <source src="${videoUrl}" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <div class="video-info">
+            <h3 class="video-title">${video.title}</h3>
+          </div>
+        `;
+        
+        videoGrid.appendChild(card);
+      });
+    }
+
+    function renderYouTubeVideos() {
+      const youtubeGrid = document.getElementById('youtube-grid');
+      youtubeGrid.innerHTML = '';
+      
+      youtubeVideos.forEach((video) => {
+        const card = document.createElement('div');
+        card.className = 'video-card';
+        
+        card.innerHTML = `
+          <div class="video-wrapper" style="padding-bottom: 177.78%; height: 0; position: relative;">
+            <iframe 
+              src="https://www.youtube.com/embed/${video.id}" 
+              title="${video.title}"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+              allowfullscreen
+              style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;">
+            </iframe>
+          </div>
+          <div class="video-info">
+            <h3 class="video-title">${video.title}</h3>
+          </div>
+        `;
+        
+        youtubeGrid.appendChild(card);
+      });
+    }
+
+    async function onConfigChange(config) {
+      const portfolioTitle = config.portfolio_title || defaultConfig.portfolio_title;
+      const tagline = config.tagline || defaultConfig.tagline;
+      const videoHeading = config.video_heading || defaultConfig.video_heading;
+      const videoDescription = config.video_description || defaultConfig.video_description;
+      const youtubeHeading = config.youtube_heading || defaultConfig.youtube_heading;
+      const youtubeDescription = config.youtube_description || defaultConfig.youtube_description;
+      const aboutHeading = config.about_heading || defaultConfig.about_heading;
+      const aboutText = config.about_text || defaultConfig.about_text;
+      const contactHeading = config.contact_heading || defaultConfig.contact_heading;
+      const contactEmail = config.contact_email || defaultConfig.contact_email;
+      
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const cardColor = config.card_color || defaultConfig.card_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const accentColor = config.accent_color || defaultConfig.accent_color;
+      const secondaryTextColor = config.secondary_text_color || defaultConfig.secondary_text_color;
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const fontSize = config.font_size || defaultConfig.font_size;
+
+      document.getElementById('portfolio-title').textContent = portfolioTitle;
+      document.getElementById('tagline').textContent = tagline;
+      document.getElementById('video-heading').textContent = videoHeading;
+      document.getElementById('video-description').textContent = videoDescription;
+      document.getElementById('youtube-heading').textContent = youtubeHeading;
+      document.getElementById('youtube-description').textContent = youtubeDescription;
+      document.getElementById('about-heading').textContent = aboutHeading;
+      document.getElementById('about-text').textContent = aboutText;
+      
+      const cvHeading = config.cv_heading || defaultConfig.cv_heading;
+      const cvSummary = config.cv_summary || defaultConfig.cv_summary;
+      const cvLinkUrl = config.cv_link_url || defaultConfig.cv_link_url;
+      
+      document.getElementById('cv-heading').textContent = cvHeading;
+      document.getElementById('cv-summary').textContent = cvSummary;
+      document.getElementById('cv-link').href = cvLinkUrl;
+      
+      document.getElementById('contact-heading').textContent = contactHeading;
+      document.getElementById('contact-email').textContent = contactEmail;
+      document.getElementById('contact-email').href = `mailto:${contactEmail}`;
+
+      document.body.style.background = backgroundColor;
+      document.body.style.color = textColor;
+      document.body.style.fontFamily = `${fontFamily}, Georgia, serif`;
+      document.body.style.fontSize = `${fontSize}px`;
+
+      const headers = document.querySelectorAll('header');
+      headers.forEach(header => {
+        header.style.background = cardColor;
+        header.style.borderBottomColor = accentColor;
+      });
+
+      const cards = document.querySelectorAll('.artwork-card, .about-section, .contact-section, .video-section, .video-card');
+      cards.forEach(card => {
+        card.style.background = cardColor;
+      });
+
+      const headings = document.querySelectorAll('h1, h2, .artwork-title, .section-heading, .video-title');
+      headings.forEach(heading => {
+        heading.style.color = textColor;
+      });
+
+      const taglineEl = document.querySelector('.tagline');
+      if (taglineEl) taglineEl.style.color = secondaryTextColor;
+
+      const sectionDesc = document.querySelector('.section-description');
+      if (sectionDesc) sectionDesc.style.color = secondaryTextColor;
+
+      const descriptions = document.querySelectorAll('.artwork-description');
+      descriptions.forEach(desc => {
+        desc.style.color = secondaryTextColor;
+      });
+
+      const contactInfoElements = document.querySelectorAll('.contact-info');
+      contactInfoElements.forEach(info => {
+        info.style.color = accentColor;
+      });
+
+      const cvButton = document.querySelector('.cv-button');
+      if (cvButton) {
+        cvButton.style.background = accentColor;
+      }
+
+      document.querySelector('h1').style.fontSize = `${fontSize * 3}px`;
+      document.querySelector('.tagline').style.fontSize = `${fontSize * 1.25}px`;
+      document.querySelectorAll('h2, .section-heading').forEach(h2 => {
+        h2.style.fontSize = `${fontSize * 2}px`;
+      });
+      document.querySelectorAll('.artwork-title').forEach(title => {
+        title.style.fontSize = `${fontSize * 1.375}px`;
+      });
+      document.querySelectorAll('.video-title').forEach(title => {
+        title.style.fontSize = `${fontSize}px`;
+      });
+      document.querySelectorAll('.about-text, .section-description').forEach(text => {
+        text.style.fontSize = `${fontSize}px`;
+      });
+      document.querySelectorAll('.artwork-description').forEach(desc => {
+        desc.style.fontSize = `${fontSize * 0.875}px`;
+      });
+      document.querySelectorAll('.contact-info').forEach(info => {
+        info.style.fontSize = `${fontSize * 1.125}px`;
+      });
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.card_color || defaultConfig.card_color,
+            set: (value) => {
+              config.card_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ card_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              config.accent_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ accent_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.secondary_text_color || defaultConfig.secondary_text_color,
+            set: (value) => {
+              config.secondary_text_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ secondary_text_color: value });
+              }
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            if (window.elementSdk) {
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            if (window.elementSdk) {
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["portfolio_title", config.portfolio_title || defaultConfig.portfolio_title],
+        ["tagline", config.tagline || defaultConfig.tagline],
+        ["video_heading", config.video_heading || defaultConfig.video_heading],
+        ["video_description", config.video_description || defaultConfig.video_description],
+        ["youtube_heading", config.youtube_heading || defaultConfig.youtube_heading],
+        ["youtube_description", config.youtube_description || defaultConfig.youtube_description],
+        ["about_heading", config.about_heading || defaultConfig.about_heading],
+        ["about_text", config.about_text || defaultConfig.about_text],
+        ["cv_heading", config.cv_heading || defaultConfig.cv_heading],
+        ["cv_summary", config.cv_summary || defaultConfig.cv_summary],
+        ["cv_link_url", config.cv_link_url || defaultConfig.cv_link_url],
+        ["contact_heading", config.contact_heading || defaultConfig.contact_heading],
+        ["contact_email", config.contact_email || defaultConfig.contact_email]
+      ]);
+    }
+
+    function openModal(index) {
+      const modal = document.getElementById('modal');
+      const modalImage = document.getElementById('modal-image');
+      modalImage.src = artworks[index].url;
+      modalImage.alt = artworks[index].title;
+      modal.classList.add('active');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('modal');
+      modal.classList.remove('active');
+    }
+
+    renderGallery();
+    renderVideos();
+    renderYouTubeVideos();
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99aa3e3ac40509fc',t:'MTc2MjQ5MTM3Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
